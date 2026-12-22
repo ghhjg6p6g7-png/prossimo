@@ -1,0 +1,16 @@
+/* Warteliste und Blog (Etappe 7). Ergänzt site.css, ändert nichts an bestehenden Seiten. */
+.wl-int{border:0;padding:0;margin:0 0 14px;min-width:0}
+.wl-int legend{font-size:13px;color:var(--t2);margin-bottom:8px;padding:0}
+.chk{display:inline-flex;align-items:center;gap:8px;margin:0 14px 8px 0;font-size:16px;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.fmsg.soon{display:block;background:rgba(94,92,230,.10);color:var(--ink);margin:0 0 18px}
+.fmsg[hidden]{display:none}
+.formcard .cf-hint{margin-top:14px}
+.post h2{font-size:24px;margin:34px 0 8px;letter-spacing:-.02em}
+.post ul,.post ol{margin:0 0 14px 22px;color:#424245;line-height:1.65}
+.post li{margin-bottom:6px}
+.post .meta{color:var(--t2);font-size:14px;margin-bottom:22px}
+.draftbar{display:block;margin-bottom:22px}
+.svc-card .lnk{display:inline-block;margin-top:10px}
+.wl-int .chk input{width:20px;height:20px;padding:0;margin:0;flex-shrink:0}
+.wl-int .chk span{font-size:16px;color:var(--ink)}
