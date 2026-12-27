@@ -18,6 +18,7 @@
   if (!on) return;
   mail.disabled = ok.disabled = btn.disabled = false;
   btn.textContent = btn.getAttribute('data-on');
+  [].forEach.call(document.querySelectorAll('.br-open'), function (b) { b.textContent = b.getAttribute('data-on'); });
   dlg.querySelector('.br-provider').textContent = cfg.provider;
   form.addEventListener('submit', function (e) {
     e.preventDefault();

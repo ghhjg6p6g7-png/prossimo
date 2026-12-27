@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Erzeugt /{sprache}/notes/, die Artikelseiten, den RSS-Feed, den Hinweis auf der Startseite und die Sitemap-Einträge.
-Aufruf im Repo:  python3 tools/notes/gen.py
+"""Erzeugt /{sprache}/blog/, die Artikelseiten, den RSS-Feed, den Hinweis auf der Startseite,
+den Menüpunkt "Blog" auf allen Seiten und die Sitemap-Einträge.
+Aufruf im Repo:  python3 tools/blog/gen.py
 Kopf, Navigation und Fuß kommen aus {sprache}/contact.html. Beliebig oft wiederholbar.
-Artikeltext: tools/notes/posts/<slug>.<sprache>.html (nur <p>, <h2>, <ul> ...). Daten: posts.json."""
+Artikeltext: tools/blog/posts/<slug>.<sprache>.html (nur <p>, <h2>, <ul> ...). Daten: posts.json."""
 import datetime as dt
 import html
 import json
+import math
 import posixpath
 import re
 from email.utils import format_datetime
@@ -21,6 +23,7 @@ LINKEDIN = "https://www.linkedin.com/in/dariodellaporta/"
 E = html.escape
 DATA = json.loads((HERE / "posts.json").read_text(encoding="utf-8"))
 LIVE = DATA["live"] is True
+START = "2027-01-01"
 PUBLISHED = sorted((p for p in DATA["posts"] if p["status"] == "published"), key=lambda p: p["date"], reverse=True)
 
 
@@ -42,7 +45,7 @@ def absolut(ziel, lang):
 
 def fenster(lang):
     t = T[lang]
-    priv = E(t["priv"]).replace("{p}", '<span class="br-provider">%s</span>' % E(t["tbd"]))
+    priv = E(t["priv"]).replace("Brevo", '<span class="br-provider">Brevo</span>')
     return (
         '<dialog class="br" id="brief" aria-labelledby="brief-h">'
         '<button type="button" class="br-x" aria-label="%(close)s">×</button>'
@@ -56,15 +59,16 @@ def fenster(lang):
     ) + '<p class="br-priv">%s <a href="/%s/privacy">%s</a></p></dialog>' % (priv, lang, E(t["privacy"]))
 
 
-def brief_knopf(lang, klasse="pill"):
-    return '<button type="button" class="%s" data-brief hidden>%s</button>' % (klasse, E(T[lang]["brief_btn"]))
+def brief_knopf(lang, klasse="pill br-open"):
+    """Gesperrt: "Anmeldung öffnet ..."; newsletter.js setzt data-on ein, sobald die Anmeldung läuft."""
+    return '<button type="button" class="%s" data-brief data-on="%s" hidden>%s</button>' % (klasse, E(T[lang]["send"]), E(T[lang]["soon"]))
 
 
 SKRIPTE = '<script src="/assets/newsletter-config.js"></script><script src="/assets/newsletter.js"></script>'
 
 
 def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website"):
-    """pfad: URL ohne Sprache, z. B. 'notes/' oder 'notes/first-note'."""
+    """pfad: URL ohne Sprache, z. B. 'blog/' oder 'blog/first-post'."""
     h = (SITE / lang / "contact.html").read_text(encoding="utf-8")
     url = "%s/%s/%s" % (BASE, lang, pfad)
     h = re.sub(r"<title>.*?</title>", lambda m: "<title>%s</title>" % E(title), h, count=1)
@@ -82,12 +86,14 @@ def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website
     h = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "BreadcrumbList".*?</script>',
                lambda m: '<script type="application/ld+json">%s</script>' % json.dumps(bc, ensure_ascii=False), h, count=1, flags=re.S)
     h = h.replace(' aria-current="page"', "")
+    if pfad == "blog/":
+        h = h.replace('<li><a href="blog/">', '<li><a href="blog/" aria-current="page">')
     for l in LANGS:  # Sprachwahl, Fuß, Befehlsleiste: dieselbe Seite in der anderen Sprache
         h = h.replace('"../%s/contact"' % l, '"/%s/%s"' % (l, pfad))
     h = re.sub(r'<main id="main">.*?</main>', lambda m: '<main id="main">%s</main>' % main, h, count=1, flags=re.S)
     h = re.sub(r'\b(href|src)="([^"]*)"', lambda m: '%s="%s"' % (m[1], absolut(m[2], lang)), h)
     h = re.sub(r'"u": "([^"]*)"', lambda m: '"u": "%s"' % absolut(m[1], lang), h)
-    extra = '<link rel="stylesheet" href="/assets/notes.css"><link rel="alternate" type="application/rss+xml" title="Prossimo Notes" href="/en/notes/feed.xml">'
+    extra = '<link rel="stylesheet" href="/assets/blog.css"><link rel="alternate" type="application/rss+xml" title="Prossimo Blog" href="/en/blog/feed.xml">'
     h = h.replace('<link rel="stylesheet" href="/assets/site.css">', '<link rel="stylesheet" href="/assets/site.css">' + extra, 1)
     h = h.replace('<script id="i18n"', fenster(lang) + '<script id="i18n"', 1)
     h = h.replace('<script src="/assets/site.js"></script>', '<script src="/assets/site.js"></script>' + SKRIPTE, 1)
@@ -96,23 +102,42 @@ def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website
     ziel.write_text(h, encoding="utf-8")
 
 
+def lesezeit(lang, p):
+    """Minuten bei 200 Wörtern je Minute; ohne Übersetzung zählt das englische Original."""
+    for l in (lang, "en"):
+        f = HERE / "posts" / ("%s.%s.html" % (p["slug"], l))
+        if f.exists():
+            return max(1, math.ceil(len(re.sub(r"<[^>]+>", " ", f.read_text(encoding="utf-8")).split()) / 200))
+    return 0
+
+
+def karte(lang, p, lead):
+    t = T[lang]
+    meta = '<time datetime="%s">%s</time>' % (p["date"], E(datum(p["date"], lang)))
+    if lesezeit(lang, p):
+        meta += " · " + E(t["mins"].format(n=lesezeit(lang, p)))
+    return ('<a class="nt-card%s" href="/%s/blog/%s"><span class="nt-kicker">%s</span><h2>%s</h2><p class="nt-2">%s</p>'
+            '<span class="nt-meta">%s</span></a>') % (" nt-lead" if lead else "", lang, p["slug"], E(t["series"].format(n=p["issue"])),
+                                                    E(p["title"][lang]), E(p["summary"][lang] or t["follows"]), meta)
+
+
 def uebersicht(lang):
     t = T[lang]
     if PUBLISHED:
-        liste = "".join(
-            '<a class="nt-card" href="/%s/notes/%s"><span class="nt-meta">%s</span><h2>%s</h2><p>%s</p></a>'
-            % (lang, p["slug"], E(datum(p["date"], lang)), E(p["title"][lang]), E(p["summary"][lang] or t["follows"])) for p in PUBLISHED)
+        issue, date = PUBLISHED[0]["issue"], PUBLISHED[0]["date"]
+        liste = "".join(karte(lang, p, i == 0) for i, p in enumerate(PUBLISHED))
     else:
-        liste = '<div class="nt-card"><span class="nt-kicker">%s</span><h2>%s</h2><p>%s</p></div>' % (
-            E(t["series"].format(n=1)), E(t["start"]), E(t["when"]))
-    liste += '<div class="nt-card"><h2>The Prossimo Brief</h2><p>%s</p><div class="ctas">%s</div></div>' % (E(t["brief_tag"]), brief_knopf(lang))
+        issue, date = 1, START
+        liste = '<div class="nt-card nt-lead"><span class="nt-kicker">%s</span><h2>%s</h2><p>%s</p></div>' % (
+            E(t["series"].format(n=1)), E(t["start"]), E(t["teaser"]))
     main = (
-        '<section class="hero dk"><div class="wrap n" style="text-align:center"><nav class="crumbs h-anim" style="justify-content:center" aria-label="Breadcrumb">'
-        '<a href="/%s/">Home</a> <span>›</span> <span>Notes</span></nav><h1 class="h1 h-anim" style="animation-delay:.1s">Notes.</h1>'
-        '<p class="lead h-anim" style="animation-delay:.3s;margin:22px auto 0;max-width:620px">%s</p></div></section>'
-        '<section class="sec tight lt"><div class="wrap"><div class="nt-list">%s</div><p class="nt-feed"><a href="/en/notes/feed.xml">%s</a></p></div></section>'
-    ) % (lang, E(t["tagline"]), liste, E(t["rss"]))
-    seite(lang, "notes/", "notes/index.html", "Notes | Prossimo Business Solutions", t["desc"], main, not LIVE, "Notes")
+        '<section class="nt-mast"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/%s/">Home</a> <span>›</span> <span>Blog</span></nav>'
+        '<h1>Blog</h1><p class="nt-dateline"><span>%s</span><time datetime="%s">%s</time></p><p class="nt-standfirst">%s</p></div></section>'
+        '<section class="nt-front"><div class="wrap"><div class="nt-list">%s</div>'
+        '<div class="nt-sub"><h2>The Prossimo Brief</h2><p>%s</p>%s</div>'
+        '<p class="nt-feed"><a href="/en/blog/feed.xml">%s</a></p></div></section>'
+    ) % (lang, E(t["issue"].format(n=issue)), date, E(datum(date, lang)), E(t["tagline"]), liste, E(t["brief_tag"]), brief_knopf(lang), E(t["rss"]))
+    seite(lang, "blog/", "blog/index.html", "Blog | Prossimo Business Solutions", t["desc"], main, not LIVE, "Blog")
 
 
 def artikel(lang, p):
@@ -126,7 +151,7 @@ def artikel(lang, p):
     elif ph:
         body = '<div class="nt-ph"><p>%s</p></div>' % E(t["ph_text"] + ("" if lang == "en" else " " + t["follows"]))
     elif lang != "en":
-        body = '<p>%s <a href="/en/notes/%s" hreflang="en">%s</a></p>' % (E(t["follows"]), p["slug"], E(t["orig"]))
+        body = '<p>%s <a href="/en/blog/%s" hreflang="en">%s</a></p>' % (E(t["follows"]), p["slug"], E(t["orig"]))
     else:
         raise SystemExit("Text fehlt: %s" % quelle)
     if take:
@@ -142,14 +167,26 @@ def artikel(lang, p):
     lesen = '<section class="nt-read"><h2>%s</h2><ul>%s</ul></section>' % (E(t["read"]), lis) if lis else ""
     main = (
         '<article class="nt-art"><div class="nt-col">'
-        '<nav class="crumbs" aria-label="Breadcrumb"><a href="/{lang}/">Home</a> <span>›</span> <a href="/{lang}/notes/">Notes</a></nav>'
+        '<nav class="crumbs" aria-label="Breadcrumb"><a href="/{lang}/">Home</a> <span>›</span> <a href="/{lang}/blog/">Blog</a></nav>'
         '<span class="nt-kicker">{series}</span><h1>{title}</h1><p class="nt-meta">{by} · <time datetime="{iso}">{date}</time></p>'
         '<div class="nt-body">{body}{take}</div>{read}<p class="nt-ai">{ai}</p>'
         '<div class="nt-author"><b>Dario Della Porta</b><p>{author}</p><a href="{li}" target="_blank" rel="noopener">LinkedIn</a></div>'
         '<div class="nt-sub"><h2>The Prossimo Brief</h2><p>{tag}</p>{knopf}</div></div></article>'
     ).format(lang=lang, series=E(t["series"].format(n=p["issue"])), title=E(title), by=E(t["by"]), iso=p["date"], date=E(datum(p["date"], lang)),
              body=body, take=meinung, read=lesen, ai=E(t["ai"]), author=E(t["author"]), li=LINKEDIN, tag=E(t["brief_tag"]), knopf=brief_knopf(lang))
-    seite(lang, "notes/" + p["slug"], "notes/%s.html" % p["slug"], title + " | Prossimo Notes", p["summary"][lang] or t["desc"], main, ph or not LIVE, "Notes", "article")
+    seite(lang, "blog/" + p["slug"], "blog/%s.html" % p["slug"], title + " | Prossimo Blog", p["summary"][lang] or t["desc"], main, ph or not LIVE, "Blog", "article")
+
+
+def menue():
+    """Menüpunkt "Blog" nach den Preisen: Kopfmenü, Fuß, Handy-Menü und Befehlsleiste. Beliebig oft wiederholbar."""
+    for lang in LANGS:
+        for f in sorted((SITE / lang).glob("*.html")):
+            h = alt = f.read_text(encoding="utf-8")
+            h = re.sub(r'(<li><a href="pricing"[^>]*>[^<]*</a></li>)(?!<li><a href="blog/")', r'\1<li><a href="blog/">Blog</a></li>', h)
+            h = re.sub(r'(<a href="pricing"[^>]*>[^<]*</a>)(<a href="contact")', r'\1<a href="blog/">Blog</a>\2', h)
+            h = re.sub(r'(\{"l": "[^"]*", "u": "pricing", "k": ""\})(?!, \{"l": "Blog")', r'\1, {"l": "Blog", "u": "blog/", "k": ""}', h)
+            if h != alt:
+                f.write_text(h, encoding="utf-8")
 
 
 def startseite(lang):
@@ -157,44 +194,46 @@ def startseite(lang):
     t = T[lang]
     f = SITE / lang / "index.html"
     h = f.read_text(encoding="utf-8")
-    h = re.sub(r"<!--notes:(\w+)-->.*?<!--/notes:\1-->", "", h, flags=re.S)
-    block = lambda name, inhalt: "<!--notes:%s-->%s<!--/notes:%s-->" % (name, inhalt, name)
-    h = h.replace('</head>', block("css", '<link rel="stylesheet" href="../assets/notes.css">') + '</head>', 1)
-    h = h.replace('<div class="txt">\n<h1', '<div class="txt">' + block("pill", '<a class="hero-pill" href="notes/">%s</a>' % E(t["start"])) + '\n<h1', 1)
-    teaser = ('<section class="sec tight"><div class="wrap n"><div class="nt-teaser rv"><span class="nt-kicker">Notes</span><h2 class="h2">%s</h2>'
-              '<p class="lead">%s</p><div class="ctas">%s<a class="lnk" href="notes/">%s</a></div></div></div></section>') % (
-        E(t["start"]), E(t["tagline"] + " " + t["when"]), brief_knopf(lang), E(t["open"]))
+    h = re.sub(r"<!--(notes|blog):(\w+)-->.*?<!--/\1:\2-->", "", h, flags=re.S)
+    block = lambda name, inhalt: "<!--blog:%s-->%s<!--/blog:%s-->" % (name, inhalt, name)
+    h = h.replace('</head>', block("css", '<link rel="stylesheet" href="../assets/blog.css">') + '</head>', 1)
+    h = h.replace('<div class="txt">\n<h1', '<div class="txt">' + block("pill", '<a class="hero-pill" href="blog/">%s</a>' % E(t["start"])) + '\n<h1', 1)
+    teaser = ('<section class="sec tight"><div class="wrap n"><div class="nt-teaser rv"><span class="nt-kicker">Blog</span><h2 class="h2">%s</h2>'
+              '<p class="lead">%s</p><p class="nt-brief"><b>The Prossimo Brief.</b> %s</p><div class="ctas">%s<a class="lnk" href="blog/">%s</a></div></div></div></section>') % (
+        E(t["start"]), E(t["tagline"]), E(t["brief_tag"]), brief_knopf(lang), E(t["open"]))
     h, n = re.subn(r'(<section class="dk trust".*?</section>)', lambda m: m[1] + block("teaser", teaser), h, count=1, flags=re.S)
-    assert n == 1 and "notes:pill" in h, "Startseite %s: Einfügestelle fehlt" % lang
+    assert n == 1 and "blog:pill" in h, "Startseite %s: Einfügestelle fehlt" % lang
     h = h.replace('<script src="../assets/site.js"></script>', '<script src="../assets/site.js"></script>' + block("js", fenster(lang) + SKRIPTE), 1)
     f.write_text(h, encoding="utf-8")
 
 
 def feed():
+    (SITE / "en" / "blog").mkdir(exist_ok=True)
     items = ""
     for p in PUBLISHED:
-        url = "%s/en/notes/%s" % (BASE, p["slug"])
+        url = "%s/en/blog/%s" % (BASE, p["slug"])
         when = dt.datetime.combine(dt.date.fromisoformat(p["date"]), dt.time(12), ZoneInfo("Europe/Paris"))
         items += "<item><title>%s</title><link>%s</link><guid isPermaLink=\"true\">%s</guid><pubDate>%s</pubDate><description>%s</description></item>\n" % (
             E(p["title"]["en"]), url, url, format_datetime(when), E(p["summary"]["en"]))
-    (SITE / "en" / "notes" / "feed.xml").write_text(
+    (SITE / "en" / "blog" / "feed.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
-        "<title>Prossimo Notes</title>\n<link>%s/en/notes/</link>\n<description>%s</description>\n<language>en</language>\n"
-        '<atom:link href="%s/en/notes/feed.xml" rel="self" type="application/rss+xml"/>\n%s</channel>\n</rss>\n'
+        "<title>Prossimo Blog</title>\n<link>%s/en/blog/</link>\n<description>%s</description>\n<language>en</language>\n"
+        '<atom:link href="%s/en/blog/feed.xml" rel="self" type="application/rss+xml"/>\n%s</channel>\n</rss>\n'
         % (BASE, E(T["en"]["tagline"]), BASE, items), encoding="utf-8")
 
 
 def sitemap():
     sm = SITE / "sitemap.xml"
-    s = re.sub(r"<url><loc>[^<]*/notes/[^<]*</loc>.*?</url>\n?", "", sm.read_text(encoding="utf-8"))
+    s = re.sub(r"<url><loc>[^<]*/(?:notes|blog)/[^<]*</loc>.*?</url>\n?", "", sm.read_text(encoding="utf-8"))
     add = ""
-    for pfad, stand in [("notes/", "2026-12-27")] + [("notes/" + p["slug"], p["date"]) for p in PUBLISHED]:
+    for pfad, stand in [("blog/", "2026-12-27")] + [("blog/" + p["slug"], p["date"]) for p in PUBLISHED]:
         alt = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s/%s"/>' % (l, BASE, l, pfad) for l in LANGS)
         add += "".join("<url><loc>%s/%s/%s</loc><lastmod>%s</lastmod><priority>0.6</priority>%s</url>\n" % (BASE, l, pfad, stand, alt) for l in LANGS)
     sm.write_text(s.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
 
 
 if __name__ == "__main__":
+    menue()
     for lang in LANGS:
         uebersicht(lang)
         for p in DATA["posts"]:
