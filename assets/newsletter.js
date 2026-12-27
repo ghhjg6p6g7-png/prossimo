@@ -10,7 +10,7 @@
 
   [].forEach.call(document.querySelectorAll('[data-brief]'), function (b) {
     b.hidden = false;
-    b.addEventListener('click', function () { dlg.showModal(); });
+    b.addEventListener('click', function () { if (b.getAttribute('aria-disabled') !== 'true') dlg.showModal(); });
   });
   dlg.querySelector('.br-x').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
@@ -18,6 +18,7 @@
   if (!on) return;
   mail.disabled = ok.disabled = btn.disabled = false;
   btn.textContent = btn.getAttribute('data-on');
+  [].forEach.call(document.querySelectorAll('[data-brief], .br [type=submit]'), function (b) { b.removeAttribute('aria-disabled'); });
   [].forEach.call(document.querySelectorAll('.br-open'), function (b) { b.textContent = b.getAttribute('data-on'); });
   dlg.querySelector('.br-provider').textContent = cfg.provider;
   form.addEventListener('submit', function (e) {

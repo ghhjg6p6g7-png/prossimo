@@ -53,7 +53,7 @@ def fenster(lang):
         '<form novalidate data-ok="%(ok)s" data-err="%(err)s" data-req="%(req)s">'
         '<label class="br-l" for="brief-mail">%(email)s</label><input id="brief-mail" type="email" autocomplete="email" maxlength="254" disabled>'
         '<label class="br-ok"><input type="checkbox" disabled><span>%(consent)s</span></label>'
-        '<button class="pill" type="submit" data-on="%(send)s" disabled>%(soon)s</button>'
+        '<button class="pill" type="submit" data-on="%(send)s" aria-disabled="true" disabled>%(soon)s</button>'
         '<p class="br-msg" role="status" aria-live="polite"></p></form>'
         % {k: E(v) for k, v in t.items()}
     ) + '<p class="br-priv">%s <a href="/%s/privacy">%s</a></p></dialog>' % (priv, lang, E(t["privacy"]))
@@ -61,7 +61,7 @@ def fenster(lang):
 
 def brief_knopf(lang, klasse="pill br-open"):
     """Gesperrt: "Anmeldung öffnet ..."; newsletter.js setzt data-on ein, sobald die Anmeldung läuft."""
-    return '<button type="button" class="%s" data-brief data-on="%s" hidden>%s</button>' % (klasse, E(T[lang]["send"]), E(T[lang]["soon"]))
+    return '<button type="button" class="%s" data-brief data-on="%s" aria-disabled="true" hidden>%s</button>' % (klasse, E(T[lang]["send"]), E(T[lang]["soon"]))
 
 
 SKRIPTE = '<script src="/assets/newsletter-config.js"></script><script src="/assets/newsletter.js"></script>'
@@ -93,7 +93,7 @@ def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website
     h = re.sub(r'<main id="main">.*?</main>', lambda m: '<main id="main">%s</main>' % main, h, count=1, flags=re.S)
     h = re.sub(r'\b(href|src)="([^"]*)"', lambda m: '%s="%s"' % (m[1], absolut(m[2], lang)), h)
     h = re.sub(r'"u": "([^"]*)"', lambda m: '"u": "%s"' % absolut(m[1], lang), h)
-    extra = '<link rel="stylesheet" href="/assets/blog.css"><link rel="alternate" type="application/rss+xml" title="Prossimo Blog" href="/en/blog/feed.xml">'
+    extra = '<link rel="stylesheet" href="/assets/blog.css"><link rel="alternate" type="application/rss+xml" title="Prossimo Tech Blog" href="/en/blog/feed.xml">'
     h = h.replace('<link rel="stylesheet" href="/assets/site.css">', '<link rel="stylesheet" href="/assets/site.css">' + extra, 1)
     h = h.replace('<script id="i18n"', fenster(lang) + '<script id="i18n"', 1)
     h = h.replace('<script src="/assets/site.js"></script>', '<script src="/assets/site.js"></script>' + SKRIPTE, 1)
@@ -132,12 +132,12 @@ def uebersicht(lang):
             E(t["series"].format(n=1)), E(t["start"]), E(t["teaser"]))
     main = (
         '<section class="nt-mast"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/%s/">Home</a> <span>›</span> <span>Blog</span></nav>'
-        '<h1>Blog</h1><p class="nt-dateline"><span>%s</span><time datetime="%s">%s</time></p><p class="nt-standfirst">%s</p></div></section>'
+        '<h1>Prossimo Tech Blog</h1><p class="nt-dateline"><span>%s</span><time datetime="%s">%s</time></p><p class="nt-standfirst">%s</p></div></section>'
         '<section class="nt-front"><div class="wrap"><div class="nt-list">%s</div>'
         '<div class="nt-sub"><h2>The Prossimo Brief</h2><p>%s</p>%s</div>'
         '<p class="nt-feed"><a href="/en/blog/feed.xml">%s</a></p></div></section>'
     ) % (lang, E(t["issue"].format(n=issue)), date, E(datum(date, lang)), E(t["tagline"]), liste, E(t["brief_tag"]), brief_knopf(lang), E(t["rss"]))
-    seite(lang, "blog/", "blog/index.html", "Blog | Prossimo Business Solutions", t["desc"], main, not LIVE, "Blog")
+    seite(lang, "blog/", "blog/index.html", "Prossimo Tech Blog | Prossimo Business Solutions", t["desc"], main, not LIVE, "Blog")
 
 
 def artikel(lang, p):
@@ -174,7 +174,7 @@ def artikel(lang, p):
         '<div class="nt-sub"><h2>The Prossimo Brief</h2><p>{tag}</p>{knopf}</div></div></article>'
     ).format(lang=lang, series=E(t["series"].format(n=p["issue"])), title=E(title), by=E(t["by"]), iso=p["date"], date=E(datum(p["date"], lang)),
              body=body, take=meinung, read=lesen, ai=E(t["ai"]), author=E(t["author"]), li=LINKEDIN, tag=E(t["brief_tag"]), knopf=brief_knopf(lang))
-    seite(lang, "blog/" + p["slug"], "blog/%s.html" % p["slug"], title + " | Prossimo Blog", p["summary"][lang] or t["desc"], main, ph or not LIVE, "Blog", "article")
+    seite(lang, "blog/" + p["slug"], "blog/%s.html" % p["slug"], title + " | Prossimo Tech Blog", p["summary"][lang] or t["desc"], main, ph or not LIVE, "Blog", "article")
 
 
 def menue():
@@ -198,7 +198,7 @@ def startseite(lang):
     block = lambda name, inhalt: "<!--blog:%s-->%s<!--/blog:%s-->" % (name, inhalt, name)
     h = h.replace('</head>', block("css", '<link rel="stylesheet" href="../assets/blog.css">') + '</head>', 1)
     h = h.replace('<div class="txt">\n<h1', '<div class="txt">' + block("pill", '<a class="hero-pill" href="blog/">%s</a>' % E(t["start"])) + '\n<h1', 1)
-    teaser = ('<section class="sec tight"><div class="wrap n"><div class="nt-teaser rv"><span class="nt-kicker">Blog</span><h2 class="h2">%s</h2>'
+    teaser = ('<section class="sec tight"><div class="wrap n"><div class="nt-teaser rv"><span class="nt-kicker">Prossimo Tech Blog</span><h2 class="h2">%s</h2>'
               '<p class="lead">%s</p><p class="nt-brief"><b>The Prossimo Brief.</b> %s</p><div class="ctas">%s<a class="lnk" href="blog/">%s</a></div></div></div></section>') % (
         E(t["start"]), E(t["tagline"]), E(t["brief_tag"]), brief_knopf(lang), E(t["open"]))
     h, n = re.subn(r'(<section class="dk trust".*?</section>)', lambda m: m[1] + block("teaser", teaser), h, count=1, flags=re.S)
@@ -217,7 +217,7 @@ def feed():
             E(p["title"]["en"]), url, url, format_datetime(when), E(p["summary"]["en"]))
     (SITE / "en" / "blog" / "feed.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
-        "<title>Prossimo Blog</title>\n<link>%s/en/blog/</link>\n<description>%s</description>\n<language>en</language>\n"
+        "<title>Prossimo Tech Blog</title>\n<link>%s/en/blog/</link>\n<description>%s</description>\n<language>en</language>\n"
         '<atom:link href="%s/en/blog/feed.xml" rel="self" type="application/rss+xml"/>\n%s</channel>\n</rss>\n'
         % (BASE, E(T["en"]["tagline"]), BASE, items), encoding="utf-8")
 
