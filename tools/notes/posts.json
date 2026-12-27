@@ -1,0 +1,16 @@
+{
+  "_hinweis": "live=false: alle Notes-Seiten noindex (erst nach Darios Freigabe auf true). status 'placeholder' = Seite immer noindex, nicht in Übersicht, RSS, Sitemap. 'published' = verlinkt, im RSS und in der Sitemap. Danach: python3 tools/notes/gen.py",
+  "live": false,
+  "posts": [
+    {
+      "slug": "first-note",
+      "status": "placeholder",
+      "date": "2027-01-01",
+      "issue": 1,
+      "title": {"en": "First note: title follows", "de": "Erste Note: Titel folgt", "fr": "Première note : titre à venir", "it": "Prima nota: titolo in arrivo"},
+      "summary": {"en": "", "de": "", "fr": "", "it": ""},
+      "take": {},
+      "sources": []
+    }
+  ]
+}

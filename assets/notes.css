@@ -1,0 +1,63 @@
+/* Notes und The Prossimo Brief. Ergänzt site.css, gleiche Tokens. */
+.hero-pill{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 16px;border-radius:980px;background:rgba(94,92,230,.22);border:1px solid rgba(154,152,255,.35);color:#fff;font-size:14px;line-height:1.35;text-decoration:none}
+.hero-pill::after{content:'›';color:var(--acc-d)}
+.nt-teaser{background:var(--gray);border-radius:var(--r);padding:clamp(28px,6vw,64px);text-align:center}
+.nt-teaser .lead{margin:16px auto 0;max-width:620px}
+.nt-teaser .ctas{justify-content:center}
+.sec.lt .nt-teaser,.sec.lt .nt-card{background:#fff}
+.nt-kicker{display:block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:12px;letter-spacing:.01em}
+.nt-list{max-width:760px;margin:0 auto;display:grid;gap:20px}
+.nt-card{display:block;background:#fff;border-radius:var(--r);padding:clamp(26px,5vw,44px);text-decoration:none}
+.nt-card h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15}
+.nt-card p{color:var(--t2);margin-top:12px}
+.nt-meta{font-size:14px;color:var(--t2)}
+.nt-feed{text-align:center;margin-top:32px;font-size:14px}
+.nt-feed a{color:var(--t2)}
+.nt-art{padding:calc(var(--nav) + clamp(40px,7vw,80px)) 0 clamp(64px,9vw,112px)}
+.nt-col{max-width:720px;margin:0 auto;padding:0 24px;overflow-wrap:break-word}
+.nt-art .crumbs a{color:var(--t2)}.nt-art .crumbs a:hover{color:var(--ink)}
+.nt-art .crumbs{color:var(--t2)}
+.nt-art h1{font-size:clamp(32px,5.4vw,54px);line-height:1.08;letter-spacing:-.04em;font-weight:700;margin-bottom:16px}
+.nt-art .nt-meta{margin-bottom:clamp(32px,5vw,48px)}
+.nt-body p,.nt-body li{font-size:18px;line-height:1.7;color:#333336}
+.nt-body p{margin-bottom:18px}
+.nt-body h2{font-size:clamp(23px,3vw,28px);margin:40px 0 12px}
+.nt-body ul,.nt-body ol{margin:0 0 18px 22px}
+.nt-body a{color:var(--acc)}
+.nt-ph{border:1.5px dashed rgba(0,0,0,.22);border-radius:18px;padding:18px 20px;margin-bottom:18px;color:var(--t2);font-size:16px}
+.nt-body .nt-ph p{font-size:16px;color:var(--t2);margin:0}
+.nt-take{background:rgba(94,92,230,.09);border-radius:var(--r);padding:clamp(24px,4vw,36px);margin:40px 0}
+.nt-take h2{font-size:15px;color:var(--acc);letter-spacing:0;margin:0 0 10px}
+.nt-take p{font-size:19px;line-height:1.6;margin:0}
+.nt-teaser h2,.nt-card h2,.nt-art h1{text-wrap:balance}
+.nt-take p+p{margin-top:12px}
+.nt-read h2,.nt-h{font-size:22px;margin-bottom:12px}
+.nt-read ul{list-style:none}
+.nt-read li{padding:14px 0;border-top:1px solid var(--line)}
+.nt-read a{color:var(--acc);text-decoration:none;font-weight:600;display:inline-block;padding:2px 0}
+.nt-read a:hover{text-decoration:underline}
+.nt-read small{display:block;font-size:14px;color:var(--t2)}
+.nt-ai{font-size:14px;color:var(--t2);margin-top:28px}
+.nt-author{border-top:1px solid var(--line);margin-top:20px;padding-top:24px}
+.nt-author b{display:block}
+.nt-author p{color:var(--t2);font-size:16px;margin-top:4px}
+.nt-author a{color:var(--acc);display:inline-block;margin-top:8px;font-size:16px}
+.nt-sub{background:var(--gray);border-radius:var(--r);padding:clamp(24px,4vw,36px);margin-top:48px}
+.nt-sub h2{font-size:24px}
+.nt-sub p{color:var(--t2);margin:8px 0 20px}
+.br{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;border:0;border-radius:var(--r);padding:32px 24px 26px;color:var(--ink);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow-y:auto}
+.br::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.br-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--gray);font-size:22px;line-height:1;cursor:pointer}
+.br h2{font-size:28px;line-height:1.12;padding-right:44px}
+.br .br-tag{color:var(--t2);margin:10px 0 22px}
+.br label.br-l{display:block;font-size:14px;color:var(--t2);margin-bottom:6px}
+.br input[type=email]{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--gray)}
+.br-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0}
+.br-ok input{width:20px;height:20px;flex-shrink:0;accent-color:var(--acc)}
+.br .pill{width:100%;white-space:normal;text-align:center;margin-top:14px;min-height:48px}
+.br .br-ok+.pill{margin-top:0}
+.br .pill:disabled{background:#e8e8ed;color:#515154;cursor:default;transform:none}
+.br input:disabled{cursor:default}
+.br-msg{font-size:14px;margin-top:10px}
+.br-priv{font-size:13px;line-height:1.55;color:var(--t2);margin-top:16px}
+.br-priv a{color:var(--acc)}
