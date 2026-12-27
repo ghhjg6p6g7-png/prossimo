@@ -132,11 +132,11 @@ def uebersicht(lang):
             E(t["series"].format(n=1)), E(t["start"]), E(t["teaser"]))
     main = (
         '<section class="nt-mast"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/%s/">Home</a> <span>›</span> <span>Blog</span></nav>'
-        '<h1>Prossimo Tech Blog</h1><p class="nt-dateline"><span>%s</span><time datetime="%s">%s</time></p><p class="nt-standfirst">%s</p></div></section>'
+        '<h1>Prossimo Tech Blog</h1><p class="nt-dateline"><span>%s</span><time datetime="%s">%s</time></p><p class="nt-standfirst">%s</p><p class="nt-weekly">%s</p></div></section>'
         '<section class="nt-front"><div class="wrap"><div class="nt-list">%s</div>'
         '<div class="nt-sub"><h2>The Prossimo Brief</h2><p>%s</p>%s</div>'
         '<p class="nt-feed"><a href="/en/blog/feed.xml">%s</a></p></div></section>'
-    ) % (lang, E(t["issue"].format(n=issue)), date, E(datum(date, lang)), E(t["tagline"]), liste, E(t["brief_tag"]), brief_knopf(lang), E(t["rss"]))
+    ) % (lang, E(t["issue"].format(n=issue)), date, E(datum(date, lang)), E(t["tagline"]), E(t["weekly"]), liste, E(t["brief_tag"]), brief_knopf(lang), E(t["rss"]))
     seite(lang, "blog/", "blog/index.html", "Prossimo Tech Blog | Prossimo Business Solutions", t["desc"], main, not LIVE, "Blog")
 
 
