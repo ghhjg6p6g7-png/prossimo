@@ -97,13 +97,14 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
 .burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:26px}
 .burger[aria-expanded="true"] span:nth-child(1){top:22px;transform:rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){top:22px;transform:rotate(-45deg)}
-.mnav{position:fixed;inset:var(--nav) 0 0 0;z-index:190;background:rgba(0,0,0,.97);color:#f5f5f7;padding:20px 24px 40px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s}
+.mnav{position:fixed;inset:var(--nav) 0 0 0;z-index:190;background:#000;color:#f5f5f7;padding:20px 24px 40px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s}
 .mnav.open{opacity:1;pointer-events:all}
 .mnav>a{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line-d)}
 .mnav .sub{display:grid;gap:2px;padding:6px 0 12px;border-bottom:1px solid var(--line-d)}
 .mnav .sub a{text-decoration:none;color:var(--t2d);font-size:17px;padding:8px 0}
 .mnav .sub b{font-size:26px;font-weight:600;letter-spacing:-.03em;padding:12px 0 4px;display:block}
 .mnav .pill{margin-top:24px;width:100%}
+.mnav>a.pill{display:flex;font-size:17px;font-weight:600;letter-spacing:0;padding:15px 24px;border-bottom:0;color:#fff;text-align:center}
 
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:calc(var(--nav) + clamp(56px,9vw,104px)) 0 clamp(64px,9vw,104px)}
