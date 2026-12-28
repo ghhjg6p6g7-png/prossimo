@@ -104,7 +104,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em}
 .mnav .sub a{text-decoration:none;color:var(--t2d);font-size:17px;padding:8px 0}
 .mnav .sub b{font-size:26px;font-weight:600;letter-spacing:-.03em;padding:12px 0 4px;display:block}
 .mnav .pill{margin-top:24px;width:100%}
-.mnav>a.pill{display:flex;font-size:17px;font-weight:600;letter-spacing:0;padding:15px 24px;border-bottom:0;color:#fff;text-align:center}
+.mnav>a.pill{display:flex;justify-content:center;align-items:center;font-size:17px;font-weight:600;letter-spacing:0;padding:15px 24px;border-bottom:0;color:#fff;text-align:center}
 
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:calc(var(--nav) + clamp(56px,9vw,104px)) 0 clamp(64px,9vw,104px)}
