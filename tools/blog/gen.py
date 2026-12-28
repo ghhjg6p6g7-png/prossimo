@@ -128,8 +128,8 @@ def uebersicht(lang):
         liste = "".join(karte(lang, p, i == 0) for i, p in enumerate(PUBLISHED))
     else:
         issue, date = 1, START
-        liste = '<div class="nt-card nt-lead"><span class="nt-kicker">%s</span><h2>%s</h2><p>%s</p></div>' % (
-            E(t["series"].format(n=1)), E(t["start"]), E(t["teaser"]))
+        liste = '<div class="nt-card nt-lead"><span class="nt-kicker">%s</span><h2>%s</h2></div>' % (   # Dario 28.12.: Satz „Zum Start …“ raus
+            E(t["series"].format(n=1)), E(t["start"]))
     main = (
         '<section class="nt-mast"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/%s/">Home</a> <span>›</span> <span>Blog</span></nav>'
         '<h1>Prossimo Tech Blog</h1><p class="nt-dateline"><span>%s</span><time datetime="%s">%s</time></p><p class="nt-standfirst">%s</p><p class="nt-weekly">%s</p></div></section>'
