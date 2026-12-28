@@ -6,7 +6,7 @@
   var cfg = window.PROSSIMO_BRIEF || {};
   var lang = document.documentElement.lang, endpoint = ((cfg.endpoints || {})[lang] || '').trim();
   var on = cfg.enabled === true && cfg.doubleOptIn === true && !!endpoint;
-  var form = dlg.querySelector('form'), mail = form.querySelector('[type=email]'), ok = form.querySelector('[type=checkbox]'),
+  var form = dlg.querySelector('form'), mail = form.querySelector('[type=email]'), vn = form.querySelector('#brief-name'), ok = form.querySelector('[type=checkbox]'),
       btn = form.querySelector('[type=submit]'), msg = form.querySelector('.br-msg'), busy = false;
 
   [].forEach.call(document.querySelectorAll('[data-brief]'), function (b) {
@@ -17,7 +17,7 @@
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 
   if (!on) return;
-  mail.disabled = ok.disabled = btn.disabled = false;
+  mail.disabled = ok.disabled = btn.disabled = false; if (vn) vn.disabled = false;
   btn.textContent = btn.getAttribute('data-on');
   [].forEach.call(document.querySelectorAll('[data-brief], .br [type=submit]'), function (b) { b.removeAttribute('aria-disabled'); });
   [].forEach.call(document.querySelectorAll('.br-open'), function (b) { b.textContent = b.getAttribute('data-on'); });
@@ -28,6 +28,7 @@
     busy = true; btn.disabled = true; msg.textContent = '';
     var data = new FormData();
     data.append('EMAIL', mail.value.trim());
+    if (vn && vn.value.trim()) data.append('FIRSTNAME', vn.value.trim().slice(0, 60));   // freiwillig, nur für die Anrede
     data.append('email_address_check', '');   // Spam-Falle von Brevo, muss leer bleiben
     data.append('locale', lang);
     data.append('html_type', 'simple');

@@ -50,6 +50,7 @@ def fenster(lang):
         '<button type="button" class="br-x" aria-label="%(close)s">×</button>'
         '<h2 id="brief-h">Prossimo Tech Blog Newsletter</h2><p class="br-tag">%(brief_tag)s</p>'
         '<form novalidate data-ok="%(ok)s" data-err="%(err)s" data-req="%(req)s">'
+        '<label class="br-l" for="brief-name">%(vorname)s</label><input id="brief-name" type="text" autocomplete="given-name" maxlength="60" disabled>'
         '<label class="br-l" for="brief-mail">%(email)s</label><input id="brief-mail" type="email" autocomplete="email" maxlength="254" disabled>'
         '<label class="br-ok"><input type="checkbox" disabled><span>%(consent)s</span></label>'
         '<button class="pill" type="submit" data-on="%(send)s" aria-disabled="true" disabled>%(soon)s</button>'
@@ -63,7 +64,7 @@ def brief_knopf(lang, klasse="pill br-open"):
     return '<button type="button" class="%s" data-brief data-on="%s" aria-disabled="true" hidden>%s</button>' % (klasse, E(T[lang]["send"]), E(T[lang]["soon"]))
 
 
-SKRIPTE = '<script src="/assets/newsletter-config.js?v=20261228c"></script><script src="/assets/newsletter.js?v=20261228b"></script>'
+SKRIPTE = '<script src="/assets/newsletter-config.js?v=20261228c"></script><script src="/assets/newsletter.js?v=20261228d"></script>'
 
 
 def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website"):
