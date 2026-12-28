@@ -63,7 +63,7 @@ def brief_knopf(lang, klasse="pill br-open"):
     return '<button type="button" class="%s" data-brief data-on="%s" aria-disabled="true" hidden>%s</button>' % (klasse, E(T[lang]["send"]), E(T[lang]["soon"]))
 
 
-SKRIPTE = '<script src="/assets/newsletter-config.js?v=20261228b"></script><script src="/assets/newsletter.js?v=20261228b"></script>'
+SKRIPTE = '<script src="/assets/newsletter-config.js?v=20261228c"></script><script src="/assets/newsletter.js?v=20261228b"></script>'
 
 
 def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website"):
