@@ -75,6 +75,9 @@ def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website
     for attr, wert in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc),
                        ('property="og:url"', url), ('property="og:locale"', LOCALE[lang]), ('property="og:type"', og_type)):
         h = re.sub(r'<meta %s content=".*?">' % attr, lambda m: '<meta %s content="%s">' % (attr, E(wert)), h, count=1)
+    og_bild = BASE + "/assets/img/og-blog.jpg"   # Dario 28.12.: Linkvorschau zeigt „Prossimo Tech Blog“ statt Foto
+    h = re.sub(r'<meta property="og:image" content=".*?">', '<meta property="og:image" content="%s">' % og_bild, h, count=1)
+    h = re.sub(r'<meta name="twitter:image" content=".*?">', '<meta name="twitter:image" content="%s">' % og_bild, h, count=1)
     h = re.sub(r'<meta name="robots" content=".*?">', '<meta name="robots" content="%s">' % ("noindex,follow" if noindex else "index,follow"), h, count=1)
     h = re.sub(r'<link rel="canonical" href=".*?">', '<link rel="canonical" href="%s">' % url, h, count=1)
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s/%s/%s">' % (l, BASE, l, pfad) for l in LANGS)
