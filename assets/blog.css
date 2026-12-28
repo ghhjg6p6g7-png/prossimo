@@ -72,7 +72,8 @@
 .br h2{font-size:28px;line-height:1.12;padding-right:44px}
 .br .br-tag{color:var(--t2);margin:10px 0 22px}
 .br label.br-l{display:block;font-size:14px;color:var(--t2);margin-bottom:6px}
-.br input[type=email]{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--gray)}
+.br input[type=email],.br input[type=text]{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--gray)}
+.br #brief-name{margin-bottom:16px}
 .br-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0}
 .br-ok input{width:20px;height:20px;flex-shrink:0;accent-color:var(--acc)}
 .br .pill{width:100%;white-space:normal;text-align:center;margin-top:14px;min-height:48px}

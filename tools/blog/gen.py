@@ -96,7 +96,7 @@ def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website
     h = re.sub(r'<main id="main">.*?</main>', lambda m: '<main id="main">%s</main>' % main, h, count=1, flags=re.S)
     h = re.sub(r'\b(href|src)="([^"]*)"', lambda m: '%s="%s"' % (m[1], absolut(m[2], lang)), h)
     h = re.sub(r'"u": "([^"]*)"', lambda m: '"u": "%s"' % absolut(m[1], lang), h)
-    extra = '<link rel="stylesheet" href="/assets/blog.css?v=20261228b"><link rel="alternate" type="application/rss+xml" title="Prossimo Tech Blog" href="/en/blog/feed.xml">'
+    extra = '<link rel="stylesheet" href="/assets/blog.css?v=20261228f"><link rel="alternate" type="application/rss+xml" title="Prossimo Tech Blog" href="/en/blog/feed.xml">'
     h = h.replace('<link rel="stylesheet" href="/assets/site.css?v=20261228a">', '<link rel="stylesheet" href="/assets/site.css?v=20261228a">' + extra, 1)
     h = h.replace('<script id="i18n"', fenster(lang) + '<script id="i18n"', 1)
     h = h.replace('<script src="/assets/site.js"></script>', '<script src="/assets/site.js"></script>' + SKRIPTE, 1)
@@ -180,6 +180,9 @@ def artikel(lang, p):
     seite(lang, "blog/" + p["slug"], "blog/%s.html" % p["slug"], title + " | Prossimo Tech Blog", p["summary"][lang] or t["desc"], main, ph or not LIVE, "Blog", "article")
 
 
+DANKE_SLUG = {"de": "danke", "en": "thanks", "fr": "merci", "it": "grazie"}
+
+
 def danke(lang):
     """Seite nach dem Bestätigungs-Klick (Double-Opt-in). Immer noindex, nicht in der Sitemap.
     Ab 14.1.2027 00:00 Europe/Paris (erster Newsletter) wechselt der Datums-Satz."""
@@ -190,7 +193,15 @@ def danke(lang):
         "<script>if(Date.now()>=Date.parse('2027-01-14T00:00:00+01:00')){var d=document.getElementById('nl-datum');d.textContent=d.getAttribute('data-next')}</script>"
         '<p class="nt-ai">%s</p><p style="margin-top:28px"><a class="pill" href="/%s/blog/">%s</a></p></div></section>'
     ) % (E(t["thx_h"]), E(t["thx_next"]), E(t["thx_first"]), E(t["thx_more"]), lang, E(t["thx_btn"]))
-    seite(lang, "blog/danke", "blog/danke.html", t["thx_h"] + " | Prossimo Tech Blog", t["thx_more"], main, True, "Blog")
+    slug = DANKE_SLUG[lang]
+    seite(lang, "blog/" + slug, "blog/%s.html" % slug, t["thx_h"] + " | Prossimo Tech Blog", t["thx_more"], main, True, "Blog")
+    # Sprachlinks zeigen auf die Danke-Seite der jeweiligen Sprache (eigene Adresse je Sprache)
+    f = SITE / lang / "blog" / ("%s.html" % slug)
+    h = f.read_text(encoding="utf-8")
+    for l in LANGS:
+        if l != lang:
+            h = h.replace("/%s/blog/%s\"" % (l, slug), "/%s/blog/%s\"" % (l, DANKE_SLUG[l]))
+    f.write_text(h, encoding="utf-8")
 
 
 def menue():
@@ -212,7 +223,7 @@ def startseite(lang):
     h = f.read_text(encoding="utf-8")
     h = re.sub(r"<!--(notes|blog):(\w+)-->.*?<!--/\1:\2-->", "", h, flags=re.S)
     block = lambda name, inhalt: "<!--blog:%s-->%s<!--/blog:%s-->" % (name, inhalt, name)
-    h = h.replace('</head>', block("css", '<link rel="stylesheet" href="../assets/blog.css?v=20261228b">') + '</head>', 1)
+    h = h.replace('</head>', block("css", '<link rel="stylesheet" href="../assets/blog.css?v=20261228f">') + '</head>', 1)
     h = h.replace('<div class="txt">\n<h1', '<div class="txt">' + block("pill", '<a class="hero-pill" href="blog/">%s</a>' % E(t["start"])) + '\n<h1', 1)
     teaser = ('<section class="sec tight"><div class="wrap n"><div class="nt-teaser rv"><span class="nt-kicker">Prossimo Tech Blog</span><h2 class="h2">%s</h2>'
               '<p class="lead">%s</p><p class="nt-brief"><b>Prossimo Tech Blog Newsletter.</b> %s</p><div class="ctas">%s<a class="lnk" href="blog/">%s</a></div></div></div></section>') % (
