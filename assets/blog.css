@@ -1,4 +1,4 @@
-/* Blog und The Prossimo Brief. Ergänzt site.css, gleiche Tokens. */
+/* Blog und Prossimo Tech Blog Newsletter. Ergänzt site.css, gleiche Tokens. */
 .hero-pill{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 16px;border-radius:980px;background:rgba(94,92,230,.22);border:1px solid rgba(154,152,255,.35);color:#fff;font-size:14px;line-height:1.35;text-decoration:none}
 .hero-pill::after{content:'›';color:var(--acc-d)}
 .nt-teaser{background:var(--gray);border-radius:var(--r);padding:clamp(28px,6vw,64px);text-align:center}

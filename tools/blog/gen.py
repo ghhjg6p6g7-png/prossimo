@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt /{sprache}/blog/, die Artikelseiten, den RSS-Feed, den Hinweis auf der Startseite,
+"""Erzeugt /{sprache}/blog/, die Artikelseiten, die Newsletter-Danke-Seite, den RSS-Feed, den Hinweis auf der Startseite,
 den Menüpunkt "Blog" auf allen Seiten und die Sitemap-Einträge.
 Aufruf im Repo:  python3 tools/blog/gen.py
 Kopf, Navigation und Fuß kommen aus {sprache}/contact.html. Beliebig oft wiederholbar.
@@ -45,18 +45,17 @@ def absolut(ziel, lang):
 
 def fenster(lang):
     t = T[lang]
-    priv = E(t["priv"]).replace("Brevo", '<span class="br-provider">Brevo</span>')
     return (
         '<dialog class="br" id="brief" aria-labelledby="brief-h">'
         '<button type="button" class="br-x" aria-label="%(close)s">×</button>'
-        '<h2 id="brief-h">The Prossimo Brief</h2><p class="br-tag">%(brief_tag)s</p>'
+        '<h2 id="brief-h">Prossimo Tech Blog Newsletter</h2><p class="br-tag">%(brief_tag)s</p>'
         '<form novalidate data-ok="%(ok)s" data-err="%(err)s" data-req="%(req)s">'
         '<label class="br-l" for="brief-mail">%(email)s</label><input id="brief-mail" type="email" autocomplete="email" maxlength="254" disabled>'
         '<label class="br-ok"><input type="checkbox" disabled><span>%(consent)s</span></label>'
         '<button class="pill" type="submit" data-on="%(send)s" aria-disabled="true" disabled>%(soon)s</button>'
         '<p class="br-msg" role="status" aria-live="polite"></p></form>'
         % {k: E(v) for k, v in t.items()}
-    ) + '<p class="br-priv">%s <a href="/%s/privacy">%s</a></p></dialog>' % (priv, lang, E(t["privacy"]))
+    ) + '<p class="br-priv">%s<a href="/%s/privacy">%s</a>.</p></dialog>' % (E(t["priv"]), lang, E(t["privacy"]))
 
 
 def brief_knopf(lang, klasse="pill br-open"):
@@ -64,7 +63,7 @@ def brief_knopf(lang, klasse="pill br-open"):
     return '<button type="button" class="%s" data-brief data-on="%s" aria-disabled="true" hidden>%s</button>' % (klasse, E(T[lang]["send"]), E(T[lang]["soon"]))
 
 
-SKRIPTE = '<script src="/assets/newsletter-config.js"></script><script src="/assets/newsletter.js"></script>'
+SKRIPTE = '<script src="/assets/newsletter-config.js?v=20261228b"></script><script src="/assets/newsletter.js?v=20261228b"></script>'
 
 
 def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website"):
@@ -96,7 +95,7 @@ def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website
     h = re.sub(r'<main id="main">.*?</main>', lambda m: '<main id="main">%s</main>' % main, h, count=1, flags=re.S)
     h = re.sub(r'\b(href|src)="([^"]*)"', lambda m: '%s="%s"' % (m[1], absolut(m[2], lang)), h)
     h = re.sub(r'"u": "([^"]*)"', lambda m: '"u": "%s"' % absolut(m[1], lang), h)
-    extra = '<link rel="stylesheet" href="/assets/blog.css?v=20261228a"><link rel="alternate" type="application/rss+xml" title="Prossimo Tech Blog" href="/en/blog/feed.xml">'
+    extra = '<link rel="stylesheet" href="/assets/blog.css?v=20261228b"><link rel="alternate" type="application/rss+xml" title="Prossimo Tech Blog" href="/en/blog/feed.xml">'
     h = h.replace('<link rel="stylesheet" href="/assets/site.css?v=20261228a">', '<link rel="stylesheet" href="/assets/site.css?v=20261228a">' + extra, 1)
     h = h.replace('<script id="i18n"', fenster(lang) + '<script id="i18n"', 1)
     h = h.replace('<script src="/assets/site.js"></script>', '<script src="/assets/site.js"></script>' + SKRIPTE, 1)
@@ -137,7 +136,7 @@ def uebersicht(lang):
         '<section class="nt-mast"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/%s/">Home</a> <span>›</span> <span>Blog</span></nav>'
         '<h1>Prossimo Tech Blog</h1><p class="nt-dateline"><span>%s</span><time datetime="%s">%s</time></p><p class="nt-standfirst">%s</p><p class="nt-weekly">%s</p></div></section>'
         '<section class="nt-front"><div class="wrap"><div class="nt-list">%s</div>'
-        '<div class="nt-sub"><h2>The Prossimo Brief</h2><p>%s</p>%s</div>'
+        '<div class="nt-sub"><h2>Prossimo Tech Blog Newsletter</h2><p>%s</p>%s</div>'
         '<p class="nt-feed"><a href="/en/blog/feed.xml">%s</a></p></div></section>'
     ) % (lang, E(t["issue"].format(n=issue)), date, E(datum(date, lang)), E(t["tagline"]), E(t["weekly"]), liste, E(t["brief_tag"]), brief_knopf(lang), E(t["rss"]))
     seite(lang, "blog/", "blog/index.html", "Prossimo Tech Blog | Prossimo Business Solutions", t["desc"], main, not LIVE, "Blog")
@@ -174,10 +173,23 @@ def artikel(lang, p):
         '<span class="nt-kicker">{series}</span><h1>{title}</h1><p class="nt-meta">{by} · <time datetime="{iso}">{date}</time></p>'
         '<div class="nt-body">{body}{take}</div>{read}<p class="nt-ai">{ai}</p>'
         '<div class="nt-author"><b>Dario Della Porta</b><p>{author}</p><a href="{li}" target="_blank" rel="noopener">LinkedIn</a></div>'
-        '<div class="nt-sub"><h2>The Prossimo Brief</h2><p>{tag}</p>{knopf}</div></div></article>'
+        '<div class="nt-sub"><h2>Prossimo Tech Blog Newsletter</h2><p>{tag}</p>{knopf}</div></div></article>'
     ).format(lang=lang, series=E(t["series"].format(n=p["issue"])), title=E(title), by=E(t["by"]), iso=p["date"], date=E(datum(p["date"], lang)),
              body=body, take=meinung, read=lesen, ai=E(t["ai"]), author=E(t["author"]), li=LINKEDIN, tag=E(t["brief_tag"]), knopf=brief_knopf(lang))
     seite(lang, "blog/" + p["slug"], "blog/%s.html" % p["slug"], title + " | Prossimo Tech Blog", p["summary"][lang] or t["desc"], main, ph or not LIVE, "Blog", "article")
+
+
+def danke(lang):
+    """Seite nach dem Bestätigungs-Klick (Double-Opt-in). Immer noindex, nicht in der Sitemap.
+    Ab 14.1.2027 00:00 Europe/Paris (erster Newsletter) wechselt der Datums-Satz."""
+    t = T[lang]
+    main = (
+        '<section class="nt-art"><div class="nt-col" style="text-align:center"><h1>%s</h1>'
+        '<p class="lead" id="nl-datum" data-next="%s">%s</p>'
+        "<script>if(Date.now()>=Date.parse('2027-01-14T00:00:00+01:00')){var d=document.getElementById('nl-datum');d.textContent=d.getAttribute('data-next')}</script>"
+        '<p class="nt-ai">%s</p><p style="margin-top:28px"><a class="pill" href="/%s/blog/">%s</a></p></div></section>'
+    ) % (E(t["thx_h"]), E(t["thx_next"]), E(t["thx_first"]), E(t["thx_more"]), lang, E(t["thx_btn"]))
+    seite(lang, "blog/danke", "blog/danke.html", t["thx_h"] + " | Prossimo Tech Blog", t["thx_more"], main, True, "Blog")
 
 
 def menue():
@@ -199,10 +211,10 @@ def startseite(lang):
     h = f.read_text(encoding="utf-8")
     h = re.sub(r"<!--(notes|blog):(\w+)-->.*?<!--/\1:\2-->", "", h, flags=re.S)
     block = lambda name, inhalt: "<!--blog:%s-->%s<!--/blog:%s-->" % (name, inhalt, name)
-    h = h.replace('</head>', block("css", '<link rel="stylesheet" href="../assets/blog.css?v=20261228a">') + '</head>', 1)
+    h = h.replace('</head>', block("css", '<link rel="stylesheet" href="../assets/blog.css?v=20261228b">') + '</head>', 1)
     h = h.replace('<div class="txt">\n<h1', '<div class="txt">' + block("pill", '<a class="hero-pill" href="blog/">%s</a>' % E(t["start"])) + '\n<h1', 1)
     teaser = ('<section class="sec tight"><div class="wrap n"><div class="nt-teaser rv"><span class="nt-kicker">Prossimo Tech Blog</span><h2 class="h2">%s</h2>'
-              '<p class="lead">%s</p><p class="nt-brief"><b>The Prossimo Brief.</b> %s</p><div class="ctas">%s<a class="lnk" href="blog/">%s</a></div></div></div></section>') % (
+              '<p class="lead">%s</p><p class="nt-brief"><b>Prossimo Tech Blog Newsletter.</b> %s</p><div class="ctas">%s<a class="lnk" href="blog/">%s</a></div></div></div></section>') % (
         E(t["start"]), E(t["tagline"]), E(t["brief_tag"]), brief_knopf(lang), E(t["open"]))
     h, n = re.subn(r'(<section class="dk trust".*?</section>)', lambda m: m[1] + block("teaser", teaser), h, count=1, flags=re.S)
     assert n == 1 and "blog:pill" in h, "Startseite %s: Einfügestelle fehlt" % lang
@@ -242,6 +254,7 @@ if __name__ == "__main__":
         for p in DATA["posts"]:
             artikel(lang, p)
         startseite(lang)
+        danke(lang)
     feed()
     sitemap()
     print("fertig: live=%s, veröffentlicht=%d" % (LIVE, len(PUBLISHED)))
