@@ -230,7 +230,7 @@ def artikel(lang, p):
         '<div class="nt-sub"><h2>Prossimo Tech Blog Newsletter</h2><p>{tag}</p>{knopf}</div></div></article>'
     ).format(lang=lang, series=E(t["series"].format(n=p["issue"])), title=E(title), by=E(t["by"]), iso=p["date"], date=E(datum(p["date"], lang)),
              body=body, take=meinung, read=lesen, author=E(t["author"]), li=LINKEDIN, tag=E(t["brief_tag"]), knopf=brief_knopf(lang),
-             cover=bild_tag(p, cover, lang, "nt-cover", lazy=False) if cover else "")   # oben sichtbar: nicht verzögert laden
+             cover="")   # Dario 30.12.2026: Titelbild nicht auf der Artikelseite (Titel stand sonst zweimal), nur als Vorschaubild beim Teilen (og:image)
     seite(lang, "blog/" + p["slug"], "blog/%s.html" % p["slug"], title + " | Prossimo Tech Blog", p["summary"][lang] or t["desc"], main, ph or not LIVE, "Blog", "article", sprachen(p),
           "/assets/blog/%s/%s?v=%s" % (p["slug"], cover["datei"], cover.get("sha256", "")[:8]) if cover else None)
 
