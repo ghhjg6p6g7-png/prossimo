@@ -289,7 +289,7 @@ def startseite(lang):
     h = h.replace('<div class="txt">\n<h1', '<div class="txt">' + block("pill", '<a class="hero-pill" href="%s">%s</a>' % (href, E(satz))) + '\n<h1', 1)
     teaser = ('<section class="sec tight"><div class="wrap n"><div class="nt-teaser rv"><span class="nt-kicker">Prossimo Tech Blog</span><h2 class="h2">%s</h2>'
               '<p class="lead">%s</p><p class="nt-brief"><b>Prossimo Tech Blog Newsletter.</b> %s</p><div class="ctas">%s<a class="lnk" href="blog/">%s</a></div></div></div></section>') % (
-        E(satz), E(t["tagline"]), E(t["brief_tag"]), brief_knopf(lang), E(t["open"]))
+        E(satz), E(t.get("tagline_start", t["tagline"])), E(t["brief_tag"]), brief_knopf(lang), E(t["open"]))   # Startseite siezt (Dario 30.12.)
     h, n = re.subn(r'(<section class="dk trust".*?</section>)', lambda m: m[1] + block("teaser", teaser), h, count=1, flags=re.S)
     assert n == 1 and "blog:pill" in h, "Startseite %s: Einfügestelle fehlt" % lang
     h = re.sub(r'(<script src="\.\./assets/site\.js(?:\?v=[^"]*)?"></script>)', lambda m: m[1] + block("js", fenster(lang) + SKRIPTE), h, count=1)

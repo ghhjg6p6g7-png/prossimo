@@ -52,6 +52,7 @@ T = {
     },
     "de": {
         "tagline": "Was in der Techwelt passiert und was es für dich bedeutet.",
+        "tagline_start": "Was in der Techwelt passiert und was es für Sie bedeutet.",
         "weekly": "Jede Woche zwei neue Artikel.",
         "latest": "Neu im Blog: {t}",
         "start": "Der erste Artikel erscheint am 1. Januar 2027 um 12:00 Uhr MEZ.",
@@ -136,7 +137,7 @@ T = {
     },
     "it": {
         "tagline": "Cosa succede nel mondo tech e cosa significa per te.",
-        "weekly": "Due nuovi articoli ogni settimana.",
+                "weekly": "Due nuovi articoli ogni settimana.",
         "latest": "Novità sul blog: {t}",
         "start": "Il primo articolo esce il 1° gennaio 2027 alle 12:00 (CET).",
         "open": "Vai al blog",
