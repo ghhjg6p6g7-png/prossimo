@@ -656,3 +656,18 @@ html{-webkit-tap-highlight-color:rgba(94,92,230,.14)}
   .nav .logo .lg-t em{font-size:10px}
   .cf-phone{grid-template-columns:112px minmax(0,1fr)}
 }
+
+/* 30.12.2026 (Dario): Stationen mit Ergebnis, Sprachen allein, Fußzeile am Handy zuklappbar */
+.st p.win{color:#e4e4ea;margin-top:6px;font-size:15px;line-height:1.5}
+.mini.one{grid-template-columns:1fr}
+.comp.fw>div{display:flex;flex-direction:column}
+.comp.fw p{margin-top:auto;padding-top:8px}
+@media(max-width:600px){
+  footer.fz .fgrid{grid-template-columns:1fr;gap:0}
+  footer.fz .fgrid>div:not(:first-child){border-top:1px solid #d2d2d7}
+  footer.fz .fgrid h4{margin:0;padding:14px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+  footer.fz .fgrid h4::after{content:'+';font-size:20px;font-weight:400;color:var(--t2);transition:transform .2s}
+  footer.fz .fgrid .auf h4::after{transform:rotate(45deg)}
+  footer.fz .fgrid>div:not(:first-child) ul{display:none;padding:0 0 14px}
+  footer.fz .fgrid .auf ul{display:grid}
+}

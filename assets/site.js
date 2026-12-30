@@ -428,5 +428,11 @@ $$('[data-anim]').forEach(function(el){
 });
 $$('pre[data-type]').forEach(typeCode);
 
+/* 30.12.2026: Fußzeile am Handy in Gruppen zum Aufklappen (ohne JavaScript bleibt alles offen) */
+(function(){ var f = document.querySelector('footer'); if (!f) return; f.classList.add('fz');
+  f.querySelectorAll('.fgrid>div').forEach(function(d, i){ var h = d.querySelector('h4'); if (!i || !h) return;
+    h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0'); h.setAttribute('aria-expanded', 'false');
+    var um = function(){ var auf = d.classList.toggle('auf'); h.setAttribute('aria-expanded', auf ? 'true' : 'false'); };
+    h.addEventListener('click', um); h.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); um(); } }); }); })();
 try { console.log('%cProssimo Business Solutions', 'font:600 14px -apple-system,sans-serif;color:#9a98ff', '\n→ dellaportadario@prossimo-solutions.com'); } catch(e){}
 })();

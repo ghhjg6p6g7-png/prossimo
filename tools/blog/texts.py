@@ -10,7 +10,8 @@ MONTHS = {
 T = {
     "en": {
         "tagline": "What's happening in tech and what it means for you.",
-        "weekly": "A new article every week.",
+        "weekly": "Two new articles every week.",
+        "latest": "New on the blog: {t}",
         "start": "The first article is published on 1 January 2027 at 12:00 CET.",
         "open": "Go to the blog",
         "brief_btn": "Prossimo Tech Blog Newsletter",
@@ -51,7 +52,8 @@ T = {
     },
     "de": {
         "tagline": "Was in der Techwelt passiert und was es für dich bedeutet.",
-        "weekly": "Jede Woche ein neuer Artikel.",
+        "weekly": "Jede Woche zwei neue Artikel.",
+        "latest": "Neu im Blog: {t}",
         "start": "Der erste Artikel erscheint am 1. Januar 2027 um 12:00 Uhr MEZ.",
         "open": "Zum Blog",
         "brief_btn": "Prossimo Tech Blog Newsletter",
@@ -92,7 +94,8 @@ T = {
     },
     "fr": {
         "tagline": "Ce qui se passe dans la tech et ce que cela change pour vous.",
-        "weekly": "Un nouvel article chaque semaine.",
+        "weekly": "Deux nouveaux articles chaque semaine.",
+        "latest": "Nouveau sur le blog : {t}",
         "start": "Le premier article paraît le 1er janvier 2027 à 12 h (HNEC).",
         "open": "Voir le blog",
         "brief_btn": "Prossimo Tech Blog Newsletter",
@@ -133,7 +136,8 @@ T = {
     },
     "it": {
         "tagline": "Cosa succede nel mondo tech e cosa significa per te.",
-        "weekly": "Un nuovo articolo ogni settimana.",
+        "weekly": "Due nuovi articoli ogni settimana.",
+        "latest": "Novità sul blog: {t}",
         "start": "Il primo articolo esce il 1° gennaio 2027 alle 12:00 (CET).",
         "open": "Vai al blog",
         "brief_btn": "Prossimo Tech Blog Newsletter",

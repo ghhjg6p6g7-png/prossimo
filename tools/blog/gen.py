@@ -119,7 +119,7 @@ def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website
     h = re.sub(r'\b(href|src)="([^"]*)"', lambda m: '%s="%s"' % (m[1], absolut(m[2], lang)), h)
     h = re.sub(r'"u": "([^"]*)"', lambda m: '"u": "%s"' % absolut(m[1], lang), h)
     extra = '<link rel="stylesheet" href="/assets/blog.css?v=20261228f"><link rel="alternate" type="application/rss+xml" title="Prossimo Tech Blog" href="/en/blog/feed.xml">'
-    h = h.replace('<link rel="stylesheet" href="/assets/site.css?v=20261228a">', '<link rel="stylesheet" href="/assets/site.css?v=20261228a">' + extra, 1)
+    h = re.sub(r'(<link rel="stylesheet" href="/assets/site\.css\?v=[^"]*">)', lambda m: m[1] + extra, h, count=1)   # unabhängig von der Version
     h = h.replace('<script id="i18n"', fenster(lang) + '<script id="i18n"', 1)
     h = h.replace('<script src="/assets/site.js"></script>', '<script src="/assets/site.js"></script>' + SKRIPTE, 1)
     ziel = SITE / lang / datei
@@ -279,10 +279,17 @@ def startseite(lang):
     h = re.sub(r"<!--(notes|blog):(\w+)-->.*?<!--/\1:\2-->", "", h, flags=re.S)
     block = lambda name, inhalt: "<!--blog:%s-->%s<!--/blog:%s-->" % (name, inhalt, name)
     h = h.replace('</head>', block("css", '<link rel="stylesheet" href="../assets/blog.css?v=20261228f">') + '</head>', 1)
-    h = h.replace('<div class="txt">\n<h1', '<div class="txt">' + block("pill", '<a class="hero-pill" href="blog/">%s</a>' % E(t["start"])) + '\n<h1', 1)
+    # 30.12.2026 (Dario): nach dem Start zeigt das Feld den neuesten Artikel und führt direkt hin (vorher stand dort weiter „erscheint am 1. Januar“)
+    eigene = [p for p in PUBLISHED if lang in sprachen(p)]
+    neu, ziel_lang = (eigene[0], lang) if eigene else ((PUBLISHED[0], "en") if PUBLISHED else (None, lang))
+    if neu:
+        satz, href = t["latest"].format(t=neu["title"][ziel_lang]), ("blog/%s" % neu["slug"] if ziel_lang == lang else "/en/blog/%s" % neu["slug"])
+    else:
+        satz, href = t["start"], "blog/"
+    h = h.replace('<div class="txt">\n<h1', '<div class="txt">' + block("pill", '<a class="hero-pill" href="%s">%s</a>' % (href, E(satz))) + '\n<h1', 1)
     teaser = ('<section class="sec tight"><div class="wrap n"><div class="nt-teaser rv"><span class="nt-kicker">Prossimo Tech Blog</span><h2 class="h2">%s</h2>'
               '<p class="lead">%s</p><p class="nt-brief"><b>Prossimo Tech Blog Newsletter.</b> %s</p><div class="ctas">%s<a class="lnk" href="blog/">%s</a></div></div></div></section>') % (
-        E(t["start"]), E(t["tagline"]), E(t["brief_tag"]), brief_knopf(lang), E(t["open"]))
+        E(satz), E(t["tagline"]), E(t["brief_tag"]), brief_knopf(lang), E(t["open"]))
     h, n = re.subn(r'(<section class="dk trust".*?</section>)', lambda m: m[1] + block("teaser", teaser), h, count=1, flags=re.S)
     assert n == 1 and "blog:pill" in h, "Startseite %s: Einfügestelle fehlt" % lang
     h = h.replace('<script src="../assets/site.js"></script>', '<script src="../assets/site.js"></script>' + block("js", fenster(lang) + SKRIPTE), 1)
