@@ -669,5 +669,5 @@ html{-webkit-tap-highlight-color:rgba(94,92,230,.14)}
   footer.fz .fgrid h4::after{content:'+';font-size:20px;font-weight:400;color:var(--t2);transition:transform .2s}
   footer.fz .fgrid .auf h4::after{transform:rotate(45deg)}
   footer.fz .fgrid>div:not(:first-child) ul{display:none;padding:0 0 14px}
-  footer.fz .fgrid .auf ul{display:grid}
+  footer.fz .fgrid>div.auf:not(:first-child) ul{display:grid}
 }
