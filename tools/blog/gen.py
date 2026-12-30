@@ -121,7 +121,7 @@ def seite(lang, pfad, datei, title, desc, main, noindex, crumb, og_type="website
     extra = '<link rel="stylesheet" href="/assets/blog.css?v=20261228f"><link rel="alternate" type="application/rss+xml" title="Prossimo Tech Blog" href="/en/blog/feed.xml">'
     h = re.sub(r'(<link rel="stylesheet" href="/assets/site\.css\?v=[^"]*">)', lambda m: m[1] + extra, h, count=1)   # unabhängig von der Version
     h = h.replace('<script id="i18n"', fenster(lang) + '<script id="i18n"', 1)
-    h = h.replace('<script src="/assets/site.js"></script>', '<script src="/assets/site.js"></script>' + SKRIPTE, 1)
+    h = re.sub(r'(<script src="/assets/site\.js(?:\?v=[^"]*)?"></script>)', lambda m: m[1] + SKRIPTE, h, count=1)
     ziel = SITE / lang / datei
     ziel.parent.mkdir(exist_ok=True)
     ziel.write_text(h, encoding="utf-8")
@@ -292,7 +292,7 @@ def startseite(lang):
         E(satz), E(t["tagline"]), E(t["brief_tag"]), brief_knopf(lang), E(t["open"]))
     h, n = re.subn(r'(<section class="dk trust".*?</section>)', lambda m: m[1] + block("teaser", teaser), h, count=1, flags=re.S)
     assert n == 1 and "blog:pill" in h, "Startseite %s: Einfügestelle fehlt" % lang
-    h = h.replace('<script src="../assets/site.js"></script>', '<script src="../assets/site.js"></script>' + block("js", fenster(lang) + SKRIPTE), 1)
+    h = re.sub(r'(<script src="\.\./assets/site\.js(?:\?v=[^"]*)?"></script>)', lambda m: m[1] + block("js", fenster(lang) + SKRIPTE), h, count=1)
     f.write_text(h, encoding="utf-8")
 
 
