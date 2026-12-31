@@ -3,24 +3,53 @@
   "live": true,
   "posts": [
     {
-      "slug": "first-post",
-      "status": "placeholder",
-      "date": "2027-01-01",
+      "slug": "cameras-watch-the-border-the-families-of-the-dead-never-see",
+      "status": "published",
+      "date": "2026-12-31",
       "issue": 1,
+      "strang": "2026-W53-s3",
+      "quelle": "2027-01-01-cameras-watch-the-border-the-families-of-the-dead-never-see",
+      "veroeffentlichen_am": "2026-12-31T13:10+01:00",
+      "langs": [
+        "en",
+        "de",
+        "fr",
+        "it"
+      ],
       "title": {
-        "en": "First article: title follows",
-        "de": "Erster Artikel: Titel folgt",
-        "fr": "Premier article : titre à venir",
-        "it": "Primo articolo: titolo in arrivo"
+        "en": "Cameras watch the border. The families of the dead never see the footage.",
+        "de": "Kameras beobachten die Grenze. Die Familien der Toten sehen das Filmmaterial nie.",
+        "fr": "Les caméras surveillent la frontière. Les familles des défunts ne verront jamais les images.",
+        "it": "Le telecamere osservano il confine. Le famiglie dei morti non vedono mai le riprese."
       },
       "summary": {
-        "en": "",
-        "de": "",
-        "fr": "",
-        "it": ""
+        "en": "Federal surveillance towers may record a migrant's last hours, yet local investigators rarely ask for the video. A joint investigation raises a hard question about who technology is built to serve.",
+        "de": "Bundesüberwachungstürme könnten die letzten Stunden eines Migranten aufzeichnen, doch lokale Ermittler bitten selten um das Video. Eine gemeinsame Untersuchung wirft eine schwierige Frage auf, wem Technologie eigentlich dienen soll.",
+        "fr": "Les tours de surveillance fédérales peuvent enregistrer les dernières heures d'un migrant, mais les enquêteurs locaux demandent rarement la vidéo. Une enquête conjointe soulève une question difficile sur à qui est destinée cette technologie.",
+        "it": "Le torri di sorveglianza federali potrebbero registrare le ultime ore di un migrante, ma gli investigatori locali raramente chiedono il video. Un'indagine congiunta solleva una dura domanda su a chi è costruita la tecnologia."
       },
       "take": {},
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
+          "title": "technologyreview.com",
+          "source": "technologyreview.com",
+          "date": "2026-12-30"
+        }
+      ],
+      "quelle_sha": "7200f3a9701a8f74bf1ac75d66a818b56ffda3d1a74091c853b38a44a49987d7",
+      "bild": {
+        "cover": {
+          "datei": "cover.png",
+          "sha256": "18de3e25e141d99411aa8c7e1bb5f34e94879e1a58fbd9ec638fadd41835c96a",
+          "width": 1600,
+          "height": 900,
+          "alt": {
+            "en": "Cover image of the Prossimo Tech Blog article: Cameras watch the border. The families of the dead never see the footage."
+          }
+        },
+        "grafiken": []
+      }
     }
   ]
 }
