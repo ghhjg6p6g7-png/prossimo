@@ -50,6 +50,73 @@
         },
         "grafiken": []
       }
+    },
+    {
+      "slug": "ai-speeds-up-attacks-your-app-permissions-are-the-bigger-ris",
+      "status": "published",
+      "date": "2027-01-01",
+      "issue": 2,
+      "strang": "2026-W53-s1",
+      "quelle": "2027-01-01-ai-speeds-up-attacks-your-app-permissions-are-the-bigger-ris",
+      "veroeffentlichen_am": "2027-01-01T12:00+01:00",
+      "langs": [
+        "en",
+        "de",
+        "fr",
+        "it"
+      ],
+      "title": {
+        "en": "AI speeds up attacks. Your app permissions are the bigger risk.",
+        "de": "KI beschleunigt Angriffe. Die Berechtigungen deiner App sind das größere Risiko.",
+        "fr": "L'IA accélère les attaques. Les autorisations de votre application représentent le plus grand risque.",
+        "it": "L'IA accelera gli attacchi. I permessi della tua app sono il rischio maggiore."
+      },
+      "summary": {
+        "en": "Core encryption still holds, U.S. agencies say. For a small company, the risk worth watching sits inside the assistants already connected to your files and inbox.",
+        "de": "Die Kernverschlüsselung hält noch, sagen US-Agenturen. Für ein kleines Unternehmen liegt das Risiko, auf das du achten solltest, in den Assistenten, die bereits mit deinen Dateien und deinem Posteingang verbunden sind.",
+        "fr": "Le chiffrement de base tient toujours, selon les agences américaines. Pour une petite entreprise, le risque qu'il faut surveiller se trouve dans les assistants déjà connectés à vos fichiers et à votre boîte de réception.",
+        "it": "le agenzie statunitensi dicono che la crittografia di base è ancora valida. Per una piccola azienda, il rischio da tenere d'occhio si trova negli assistenti già collegati ai tuoi file e alla casella di posta."
+      },
+      "take": {},
+      "sources": [
+        {
+          "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+          "title": "Ars Technica",
+          "source": "Ars Technica",
+          "date": "2026-12-28"
+        },
+        {
+          "url": "https://www.winzheng.com/en/article/ai-changed-security-2026",
+          "title": "winzheng.com",
+          "source": "winzheng.com",
+          "date": "2026-12-28"
+        },
+        {
+          "url": "https://tcbmag.com/tcbshow-arcticwolfceo/",
+          "title": "tcbmag.com",
+          "source": "tcbmag.com",
+          "date": "2026-12-28"
+        },
+        {
+          "url": "https://www.keyfactor.com/blog/did-ai-break-encryption-what-we-said-and-what-to-do-next/",
+          "title": "keyfactor.com",
+          "source": "keyfactor.com",
+          "date": "2026-12-28"
+        }
+      ],
+      "quelle_sha": "718acdd0f4d65fcca31b88702277d0a0419ec71f61ea61f3d20258c6bd341632",
+      "bild": {
+        "cover": {
+          "datei": "cover.png",
+          "sha256": "9fa667c06ab07ce7c49c51dc033430c0e52e98a2230c602546dbd0bc4faf0607",
+          "width": 1600,
+          "height": 900,
+          "alt": {
+            "en": "Cover image of the Prossimo Tech Blog article: AI speeds up attacks. Your app permissions are the bigger risk."
+          }
+        },
+        "grafiken": []
+      }
     }
   ]
 }
